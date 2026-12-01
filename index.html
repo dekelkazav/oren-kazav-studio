@@ -29,7 +29,6 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3Z"/></symbol>
     <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></symbol>
-    <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   </svg>
 
   <!-- ===== Preloader ===== -->
@@ -57,16 +56,9 @@
       <a href="#studio">הסטודיו</a>
       <a href="#services">שירותים</a>
       <a href="#catalog">קטלוג</a>
-      <a href="#works">עבודות</a>
-      <a href="#process">תהליך</a>
       <a href="#contact">צור קשר</a>
     </nav>
     <div class="header-actions">
-      <button class="pill-btn" id="openList" aria-label="רשימת הבחירות שלי" data-cursor="hover">
-        <svg><use href="#bag"/></svg>
-        <span class="pill-label">הבחירות שלי</span>
-        <span class="count" id="listCount">0</span>
-      </button>
       <button class="burger" id="burger" aria-label="תפריט" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -77,9 +69,7 @@
       <a href="#studio"><small>01</small>הסטודיו</a>
       <a href="#services"><small>02</small>שירותים</a>
       <a href="#catalog"><small>03</small>קטלוג</a>
-      <a href="#works"><small>04</small>עבודות</a>
-      <a href="#process"><small>05</small>תהליך</a>
-      <a href="#contact"><small>06</small>צור קשר</a>
+      <a href="#contact"><small>04</small>צור קשר</a>
     </nav>
     <div class="menu-foot">
       <a data-wa="שלום אורן, הגעתי מהאתר 🙂">וואטסאפ</a>
@@ -186,41 +176,14 @@
       <div class="section-head split">
         <div>
           <div class="label"><span>03</span>קטלוג</div>
-          <h2 class="title" data-reveal>בחרו, הוסיפו<br>ושלחו לי</h2>
+          <h2 class="title" data-reveal>בחרו מארז<br>ודברו איתי</h2>
         </div>
-        <p class="section-sub" data-reveal>כל המוצרים מותאמים אישית – שם, צבעים, הקדשה ותכולה. הוסיפו מה שאהבתם לרשימה ושלחו לי בוואטסאפ לקבלת הצעת מחיר.</p>
+        <p class="section-sub" data-reveal>כל המוצרים מותאמים אישית – שם, צבעים, הקדשה ותכולה. מצאתם משהו שאהבתם? פתחו את המוצר ושלחו לי הודעה בוואטסאפ לקבלת הצעת מחיר.</p>
       </div>
       <div class="filters" id="filters" role="tablist" aria-label="סינון לפי קטגוריה">
         <span class="filters-indicator" aria-hidden="true"></span>
       </div>
       <div class="products" id="products"></div>
-    </section>
-
-    <!-- ===== Works (horizontal scroll) ===== -->
-    <section class="works" id="works">
-      <div class="works-sticky">
-        <div class="works-head">
-          <div class="label light"><span>04</span>עבודות נבחרות</div>
-          <h2 class="title">מהסטודיו<br><em>to your hands</em></h2>
-          <div class="works-progress"><b id="worksBar"></b></div>
-        </div>
-        <div class="works-track" id="worksTrack"></div>
-      </div>
-    </section>
-
-    <!-- ===== Process ===== -->
-    <section class="section process" id="process">
-      <div class="process-aside">
-        <div class="label"><span>05</span>איך זה עובד</div>
-        <h2 class="title" data-reveal>ארבעה צעדים<br>למתנה מושלמת</h2>
-        <div class="process-line"><b id="processLine"></b></div>
-      </div>
-      <ol class="steps" id="steps">
-        <li><span>01</span><h3>בוחרים</h3><p>מעיינים בקטלוג ומוסיפים לרשימה את מה שאהבתם – או מספרים לי על רעיון משלכם.</p></li>
-        <li><span>02</span><h3>מדברים</h3><p>שולחים לי את הרשימה בוואטסאפ, ויחד מתאימים כמויות, תקציב, שמות והקדשות.</p></li>
-        <li><span>03</span><h3>מאשרים עיצוב</h3><p>מקבלים הדמיה של החריטה או ההדפסה ומאשרים לפני שנכנסים לעבודה.</p></li>
-        <li><span>04</span><h3>מקבלים באהבה</h3><p>המארזים נארזים בקפידה – באיסוף עצמי מקריית אתא או במשלוח עד הבית לכל הארץ.</p></li>
-      </ol>
     </section>
 
     <!-- ===== About ===== -->
@@ -230,7 +193,7 @@
         <svg class="about-mark"><use href="#mark"/></svg>
       </div>
       <div class="about-copy">
-        <div class="label"><span>06</span>נעים להכיר</div>
+        <div class="label"><span>04</span>נעים להכיר</div>
         <h2 class="title" data-reveal>היי, אני אורן</h2>
         <p data-reveal>אני מעצבת ומייסדת הסטודיו. אני מאמינה שמתנה טובה היא כזו שרואים בה מחשבה – ולכן כל מארז שיוצא מהסטודיו מעוצב במיוחד בשביל מי שיקבל אותו.</p>
         <p data-reveal>אני משלבת עיצוב גרפי, חריטה, הדפסת UV והטבעה כדי ליצור פריטים אישיים, עמידים ויפים – לגננות ולמורות, לכלות ולבנות מצווה, לחגים, לצוותים ולחברות.</p>
@@ -250,7 +213,7 @@
     <!-- ===== Contact ===== -->
     <section class="contact" id="contact">
       <div class="contact-top">
-        <div class="label light"><span>07</span>בואו נדבר</div>
+        <div class="label light"><span>05</span>בואו נדבר</div>
         <h2 class="contact-title"><span class="line"><span>יש לכם רעיון?</span></span><span class="line"><span>בואו <em>נעצב</em> אותו יחד.</span></span></h2>
         <a class="big-wa" data-wa="שלום אורן, הגעתי מהאתר ואשמח לפרטים 🙂" data-magnetic data-cursor="hover" aria-label="שליחת הודעת וואטסאפ">
           <svg><use href="#wa"/></svg><span>וואטסאפ</span>
@@ -304,24 +267,6 @@
     </div>
   </div>
 
-  <!-- Selection list drawer -->
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-backdrop" data-close-list></div>
-    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <header class="drawer-head">
-        <h3 id="drawerTitle">הבחירות שלי</h3>
-        <button class="x-btn" data-close-list aria-label="סגירה"><span></span><span></span></button>
-      </header>
-      <div class="drawer-items" id="listItems"></div>
-      <footer class="drawer-foot">
-        <div class="field"><textarea id="listNotes" rows="2" placeholder=" "></textarea><label for="listNotes">הערות – תאריך, שמות, צבעים</label></div>
-        <button class="btn btn-ink btn-block" id="sendList"><svg><use href="#wa"/></svg><span>שליחת הרשימה לאורן</span></button>
-        <p class="drawer-hint">נשלח כהודעת וואטסאפ – ללא התחייבות. אחזור אליכם עם הצעת מחיר.</p>
-      </footer>
-    </div>
-  </aside>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/lenis.min.js" defer></script>
   <script src="data.js" defer></script>

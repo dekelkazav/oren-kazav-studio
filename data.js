@@ -167,19 +167,5 @@ const PRODUCTS = [
   },
 ];
 
-/* =========================================================
-   גלריית עבודות – פרויקטים שבוצעו (image = שם קובץ מתוך images/works)
-   ========================================================= */
-const GALLERY = [
-  { title: "מארז כלה עם סידור אישי",       tag: "אירועים",  image: "siddur-box" },
-  { title: "מפיצי ריח בשמות – סוף שנה",     tag: "צוותים",   image: "diffuser-names" },
-  { title: "כרטיסי הפרשת חלה בהטבעת זהב",   tag: "אירועים",  image: "challah-cards" },
-  { title: "מארז פרימיום שחור",             tag: "מתנה אישית", image: "black-box" },
-  { title: "מחברות אישיות לצוות החינוכי",   tag: "צוותים",   image: "teacher-notebooks" },
-  { title: "סידורים בהטבעה – בת מצווה",     tag: "אירועים",  image: "siddur-gift" },
-  { title: "לוחות במבוק חרוטים",            tag: "חגים",     image: "engraved-boards" },
-  { title: "קוביות מתנה בוורוד",            tag: "מתנה אישית", image: "pink-cubes" },
-];
-
 /* תמונות לרצועת האינסטגרם */
 const INSTAGRAM_FEED = ["personal-candle", "staff-candle-boxes", "thanks-wrap", "siddur-box", "challah-cards", "diffuser-names"];

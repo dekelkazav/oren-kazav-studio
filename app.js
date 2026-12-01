@@ -44,7 +44,7 @@
   });
   $$("[data-wa]").forEach((el) => { el.href = waLink(el.dataset.wa); el.target = "_blank"; el.rel = "noopener"; });
   $("#year").textContent = new Date().getFullYear();
-  $$(".modal-dialog, .drawer-items, .menu").forEach((el) => el.setAttribute("data-lenis-prevent", ""));
+  $$(".modal-dialog, .menu").forEach((el) => el.setAttribute("data-lenis-prevent", ""));
 
   /* ===== smooth scroll (Lenis) ===== */
   let lenis = null;
@@ -125,11 +125,8 @@
 
   /* ===== catalog ===== */
   let activeCat = "all";
-  const STORE = "ok-list";
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem(STORE)) || []; } catch { list = []; }
-  list = list.filter((i) => PRODUCTS.some((p) => p.id === i.id));
-  const inList = (id) => list.some((i) => i.id === id);
+  // the old selection list is gone; clear what earlier visits saved
+  try { localStorage.removeItem("ok-list"); } catch {}
 
   function renderFilters() {
     const wrap = $("#filters");
@@ -149,13 +146,12 @@
   }
 
   function cardHTML(p, i) {
-    const on = inList(p.id), ph = photos(p);
+    const ph = photos(p);
     return `<article class="card" style="--d:${(i % 4) * 0.08}s">
       <div class="card-media" data-open="${p.id}" data-cursor="view" data-label="${ph.length > 1 ? "לגלריה" : "לפרטים"}">
         ${media(ph[0], p.name)}
         <span class="card-tag">${esc(catName(p.category))}</span>
         ${ph.length > 1 ? `<span class="card-count">${ph.length} תמונות</span>` : ""}
-        <button class="add${on ? " added" : ""}" data-add="${p.id}" aria-pressed="${on}" aria-label="${on ? "הסרה מהרשימה" : "הוספה לרשימה"}: ${esc(p.name)}"><i></i><span>${on ? "נבחר" : "הוספה"}</span></button>
       </div>
       <div class="card-info">
         <h3><button type="button" class="card-title" data-open="${p.id}">${esc(p.name)}</button></h3>
@@ -176,34 +172,6 @@
     setTimeout(draw, 380);
   }
 
-  function syncAddButtons(id) {
-    const on = inList(id);
-    $$(`[data-add="${id}"]`).forEach((b) => {
-      b.classList.toggle("added", on);
-      b.setAttribute("aria-pressed", on);
-      const span = $("span", b);
-      if (b.classList.contains("add")) { span.textContent = on ? "נבחר" : "הוספה"; }
-      else span.textContent = on ? "✓ ברשימה – לחצו להסרה" : "הוספה לרשימת הבחירות";
-    });
-  }
-
-  function toggleItem(id) {
-    if (inList(id)) { list = list.filter((i) => i.id !== id); toast("הוסר מהרשימה"); }
-    else { list.push({ id, qty: 1 }); toast("נוסף לרשימת הבחירות ✓"); }
-    saveList(true);
-    syncAddButtons(id);
-  }
-
-  function saveList(bump) {
-    try { localStorage.setItem(STORE, JSON.stringify(list)); } catch {}
-    const c = $("#listCount");
-    c.textContent = list.length;
-    if (bump) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
-    renderList();
-  }
-
-  /* ===== drawer (selection list) ===== */
-  const drawer = $("#drawer");
   /* focus management for dialogs: remember who opened it, keep Tab inside, restore on close */
   let lastFocus = null;
   const focusables = (root) => $$('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])', root).filter((el) => el.offsetParent !== null);
@@ -212,7 +180,6 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
     const root = modal.classList.contains("open") ? $(".modal-dialog", modal)
-      : drawer.classList.contains("open") ? $(".drawer-panel", drawer)
       : document.body.classList.contains("menu-open") ? null : undefined;
     if (root === undefined) return;
     const list = root ? focusables(root) : [burger, ...focusables($("#menu"))];
@@ -221,57 +188,6 @@
     if (!list.includes(document.activeElement)) { e.preventDefault(); first.focus(); }
     else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-
-  function openDrawer() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); lockScroll(true); openDialog($(".drawer-panel", drawer)); }
-  function closeDrawer() {
-    if (!drawer.classList.contains("open")) return;
-    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
-    if (!modal.classList.contains("open")) { lockScroll(false); restoreFocus(); }
-  }
-
-  function renderList() {
-    const box = $("#listItems");
-    $("#sendList").disabled = !list.length;
-    if (!list.length) {
-      box.innerHTML = `<div class="drawer-empty"><svg><use href="#bag"/></svg><p>הרשימה עדיין ריקה.</p><p>הוסיפו מוצרים מהקטלוג ושלחו לי אותם יחד לקבלת הצעת מחיר.</p><a href="#catalog" class="btn btn-line" data-close-list><span>לקטלוג</span></a></div>`;
-      return;
-    }
-    box.innerHTML = list.map((i) => {
-      const p = PRODUCTS.find((x) => x.id === i.id);
-      return `<div class="list-item" data-id="${p.id}">
-        <div class="list-thumb">${media(photos(p)[0], p.name, "76px")}</div>
-        <div><strong>${esc(p.name)}</strong>
-          <div class="qty"><button type="button" data-step="1" aria-label="הוספת יחידה">+</button><input type="number" min="1" value="${i.qty}" aria-label="כמות"><button type="button" data-step="-1" aria-label="הפחתת יחידה">−</button></div>
-        </div>
-        <button class="remove" type="button">הסרה</button>
-      </div>`;
-    }).join("");
-  }
-  function setQty(id, v) {
-    const it = list.find((i) => i.id === id);
-    if (!it) return;
-    it.qty = Math.max(1, parseInt(v, 10) || 1);
-    try { localStorage.setItem(STORE, JSON.stringify(list)); } catch {}
-    return it.qty;
-  }
-  $("#openList").addEventListener("click", openDrawer);
-  drawer.addEventListener("click", (e) => { if (e.target.closest("[data-close-list]")) closeDrawer(); });
-  $("#listItems").addEventListener("click", (e) => {
-    const row = e.target.closest(".list-item");
-    if (!row) return;
-    if (e.target.closest(".remove")) return toggleItem(row.dataset.id);
-    const step = e.target.closest("[data-step]");
-    if (step) { const inp = $("input", row); inp.value = setQty(row.dataset.id, (parseInt(inp.value, 10) || 1) + Number(step.dataset.step)); }
-  });
-  $("#listItems").addEventListener("change", (e) => {
-    const row = e.target.closest(".list-item");
-    if (row && e.target.matches("input")) e.target.value = setQty(row.dataset.id, e.target.value);
-  });
-  $("#sendList").addEventListener("click", () => {
-    const lines = list.map((i) => `• ${PRODUCTS.find((p) => p.id === i.id).name} – ${i.qty} יח'`);
-    const notes = $("#listNotes").value.trim();
-    open(waLink(`שלום אורן! הגעתי מהאתר ואשמח להצעת מחיר על:\n\n${lines.join("\n")}${notes ? `\n\nהערות: ${notes}` : ""}`), "_blank", "noopener");
   });
 
   /* ===== product modal ===== */
@@ -319,7 +235,7 @@
   function openProduct(id) {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return;
-    const on = inList(p.id), ph = photos(p);
+    const ph = photos(p);
     gal = ph.length > 1 ? { p, list: ph, i: 0 } : null;
     $("#modalBody").innerHTML = `<div class="modal-grid">
       ${gal ? galleryHTML(p, ph) : `<div class="modal-media">${media(ph[0], p.name, MODAL_SIZES, true)}</div>`}
@@ -332,8 +248,7 @@
         <div class="chips">${p.techniques.map((t) => `<span class="chip">${esc(TECHNIQUES[t])}</span>`).join("")}</div>
         <p class="modal-meta">כמות מינימלית: ${esc(p.minQty)} · הכל ניתן להתאמה אישית</p>
         <div class="modal-actions">
-          <button class="btn btn-ink${on ? " added" : ""}" data-add="${p.id}" aria-pressed="${on}"><span>${on ? "✓ ברשימה – לחצו להסרה" : "הוספה לרשימת הבחירות"}</span></button>
-          <a class="btn btn-line" id="modalAsk" target="_blank" rel="noopener" href="${waLink(askText(p, gal && 1))}"><svg><use href="#wa"/></svg><span>שאלה על המוצר בוואטסאפ</span></a>
+          <a class="btn btn-ink" id="modalAsk" target="_blank" rel="noopener" href="${waLink(askText(p, gal && 1))}"><svg><use href="#wa"/></svg><span>שאלה על המוצר בוואטסאפ</span></a>
         </div>
       </div></div>`;
     modal.classList.add("open");
@@ -346,7 +261,7 @@
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     gal = null;
-    if (!drawer.classList.contains("open")) { lockScroll(false); restoreFocus(); }
+    lockScroll(false); restoreFocus();
   }
   modal.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) return closeModal();
@@ -368,8 +283,6 @@
   modal.addEventListener("pointercancel", () => (swipe = null));
 
   document.addEventListener("click", (e) => {
-    const add = e.target.closest("[data-add]");
-    if (add) { e.stopPropagation(); toggleItem(add.dataset.add); return; }
     const opener = e.target.closest("[data-open]");
     if (opener) openProduct(opener.dataset.open);
     const f = e.target.closest(".filter");
@@ -381,21 +294,16 @@
     }
   });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeModal(); closeDrawer(); closeMenu(); }
+    if (e.key === "Escape") { closeModal(); closeMenu(); }
     // arrow keys flip through an open album (RTL: left = next)
     const arrow = e.key === "ArrowLeft" || e.key === "ArrowRight";
-    if (arrow && gal && modal.classList.contains("open") && !drawer.classList.contains("open") && !e.target.closest("input, textarea")) {
+    if (arrow && gal && modal.classList.contains("open") && !e.target.closest("input, textarea")) {
       e.preventDefault();
       showPhoto(gal.i + (e.key === "ArrowLeft" ? 1 : -1));
     }
   });
 
-  /* ===== works + instagram ===== */
-  $("#worksTrack").innerHTML = GALLERY.map((g, i) => `
-    <figure class="work" data-cursor="view" data-label="${esc(g.tag)}">
-      <div class="work-media">${media(work(g.image), g.title, "(max-width: 980px) 72vw, 26vw")}</div>
-      <figcaption><b><small>${String(i + 1).padStart(2, "0")}</small>${esc(g.title)}</b><span>${esc(g.tag)}</span></figcaption>
-    </figure>`).join("");
+  /* ===== instagram ===== */
   $("#instaGrid").innerHTML = INSTAGRAM_FEED.map((n) =>
     `<a href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="לאינסטגרם של אורן" data-cursor="hover">${media(work(n), "עבודה מהסטודיו", "(max-width: 980px) 33vw, 16vw")}<svg><use href="#ig"/></svg></a>`).join("");
 
@@ -503,18 +411,9 @@
     $("#serviceList").addEventListener("pointermove", (e) => { pv.tx = e.clientX; pv.ty = e.clientY; });
   }
 
-  /* ===== horizontal works ===== */
-  const works = $("#works"), track = $("#worksTrack"), worksBar = $("#worksBar");
-  let worksDist = 0;
-  function sizeWorks() {
-    if (!isDesktop() || reduce) { works.style.height = ""; track.style.transform = ""; worksDist = 0; return; }
-    worksDist = Math.max(0, track.scrollWidth - innerWidth);
-    works.style.height = innerHeight + worksDist + "px";
-  }
-
   /* ===== main loop ===== */
-  const header = $("#header"), waFloat = $(".wa-float"), steps = $$("#steps li"), processLine = $("#processLine");
-  const darkZones = [works, $("#contact"), $(".footer")];
+  const header = $("#header"), waFloat = $(".wa-float");
+  const darkZones = [$("#contact"), $(".footer")];
   let lastY = scrollY, velocity = 0;
 
   function tick() {
@@ -557,21 +456,6 @@
         words.forEach((w, i) => w.classList.toggle("on", i < n));
       }
 
-      // horizontal works
-      if (worksDist) {
-        const r = works.getBoundingClientRect();
-        const p = clamp(-r.top / (r.height - vh));
-        track.style.transform = `translate3d(${p * worksDist}px,0,0)`;
-        worksBar.style.transform = `scaleX(${p})`;
-      }
-
-      // process steps
-      if (isDesktop()) {
-        steps.forEach((s) => s.classList.toggle("on", s.getBoundingClientRect().top < vh * 0.62));
-        const sr = $("#steps").getBoundingClientRect();
-        processLine.style.transform = `scaleY(${clamp((vh * 0.62 - sr.top) / sr.height)})`;
-      }
-
       // service preview follows cursor
       if (preview.classList.contains("show")) {
         const px = pv.x; pv.x = lerp(pv.x, pv.tx, 0.14); pv.y = lerp(pv.y, pv.ty, 0.14);
@@ -594,14 +478,6 @@
     requestAnimationFrame(raf);
   }
 
-  /* ===== toast ===== */
-  let toastT;
-  function toast(text) {
-    const t = $("#toast");
-    t.textContent = text; t.classList.add("show");
-    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1900);
-  }
-
   /* ===== react to the accessibility menu ===== */
   addEventListener("a11y:change", () => {
     const was = reduce;
@@ -615,7 +491,6 @@
     } else if (!reduce && was && window.Lenis && !reduceOS) {
       lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
     }
-    sizeWorks();
     setupMarquee();
     moveFilterIndicator();
     placeNavInd(activeLink);
@@ -624,13 +499,11 @@
   /* ===== init ===== */
   renderFilters();
   renderProducts(false);
-  saveList(false);
   observeReveals();
   setupMarquee();
-  sizeWorks();
   requestAnimationFrame(raf);
-  addEventListener("load", () => { sizeWorks(); moveFilterIndicator(); });
-  if (document.fonts) document.fonts.ready.then(() => { setupMarquee(); moveFilterIndicator(); placeNavInd(activeLink); sizeWorks(); });
+  addEventListener("load", moveFilterIndicator);
+  if (document.fonts) document.fonts.ready.then(() => { setupMarquee(); moveFilterIndicator(); placeNavInd(activeLink); });
   let rT;
-  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { setupMarquee(); sizeWorks(); moveFilterIndicator(); placeNavInd(activeLink); }, 150); });
+  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { setupMarquee(); moveFilterIndicator(); placeNavInd(activeLink); }, 150); });
 })();
