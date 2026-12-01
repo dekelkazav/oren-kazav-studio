@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="images/brand/mark-dark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Heebo:wght@300;400;500&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/works/siddur-box-sm.webp">
   <link rel="stylesheet" href="styles.css">
   <script src="a11y.js"></script>
@@ -38,7 +38,7 @@
         <circle cx="142" cy="146" r="134"/>
         <path d="M150 12V280"/><path d="M257 4L150 152"/><path d="M176 116L286 284"/>
       </svg>
-      <div class="loader-word"><span>OREN KAZAV</span></div>
+      <div class="loader-word" dir="ltr"><span>OREN KAZAV</span></div>
     </div>
   </div>
 
@@ -66,10 +66,10 @@
   <!-- Mobile menu -->
   <div class="menu" id="menu" aria-hidden="true">
     <nav class="menu-links">
-      <a href="#studio"><small>01</small>הסטודיו</a>
-      <a href="#services"><small>02</small>שירותים</a>
-      <a href="#catalog"><small>03</small>קטלוג</a>
-      <a href="#contact"><small>04</small>צור קשר</a>
+      <a href="#studio">הסטודיו</a>
+      <a href="#services">שירותים</a>
+      <a href="#catalog">קטלוג</a>
+      <a href="#contact">צור קשר</a>
     </nav>
     <div class="menu-foot">
       <a data-wa="שלום אורן, הגעתי מהאתר 🙂">וואטסאפ</a>
@@ -81,12 +81,12 @@
     <!-- ===== Hero ===== -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="kicker reveal-up" style="--d:.1s"><span class="kicker-line"></span>סטודיו לעיצוב ומיתוג · קריית אתא</p>
+        <p class="kicker reveal-up" style="--d:.1s"><span class="kicker-line"></span>אורן קצב סטודיו לעיצוב ומיתוג</p>
         <h1 class="hero-title">
           <span class="line"><span>מעצבים רגעים,</span></span>
           <span class="line"><span>אורזים <span class="scribble">באהבה<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20C60 8 120 6 180 12s90 10 116 2"/></svg></span>.</span></span>
         </h1>
-        <p class="hero-lead reveal-up" style="--d:.55s">מארזים ומתנות בעיצוב אישי – לחגים, לאירועים, לצוותים ולכל מי שרוצים לפנק. חריטה, הדפסת UV והטבעת זהב, עם תשומת לב לכל פרט.</p>
+        <p class="hero-lead reveal-up" style="--d:.55s">מארזים ומתנות בעיצוב אישי – לחגים, לאירועים, לחברות, לצוותים וכל מי שרוצה לפנק.</p>
         <div class="hero-cta reveal-up" style="--d:.7s">
           <a href="#catalog" class="btn btn-ink" data-magnetic><span>לקטלוג המוצרים</span><svg><use href="#arrow"/></svg></a>
           <a class="btn btn-line" data-wa="שלום אורן, אשמח לשמוע פרטים על מארזים 🙂" data-magnetic><svg><use href="#wa"/></svg><span>דברו איתי</span></a>
@@ -112,57 +112,39 @@
       </div>
     </section>
 
-    <!-- ===== Marquee ===== -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee">
-        <span>מארזי חג</span><svg><use href="#mark"/></svg>
-        <span>מתנות לצוות</span><svg><use href="#mark"/></svg>
-        <span>בת מצווה</span><svg><use href="#mark"/></svg>
-        <span>הפרשת חלה</span><svg><use href="#mark"/></svg>
-        <span>חריטה אישית</span><svg><use href="#mark"/></svg>
-        <span>הדפסת UV</span><svg><use href="#mark"/></svg>
-        <span>מתנות לגננות</span><svg><use href="#mark"/></svg>
-      </div>
-    </div>
 
     <!-- ===== Studio / manifesto ===== -->
     <section class="section studio" id="studio">
-      <div class="label"><span>01</span>הסטודיו</div>
       <p class="manifesto" id="manifesto">כל מתנה טובה מתחילה בסיפור. אני לוקחת את הסיפור שלכם – שם, תאריך, רגע קטן של תודה – ומעצבת ממנו מארז שנשאר הרבה אחרי שהסרט נפתח.</p>
       <div class="studio-meta">
-        <div data-reveal><strong>100%</strong><span>עיצוב אישי לכל הזמנה</span></div>
-        <div data-reveal style="--d:.1s"><strong><span dir="ltr">2,700+</span></strong><span>עוקבים באינסטגרם</span></div>
-        <div data-reveal style="--d:.2s"><strong>✦</strong><span>איסוף מקריית אתא ומשלוחים לכל הארץ</span></div>
+        <div data-reveal><span>עיצוב אישי לכל הזמנה</span></div>
+        <div data-reveal style="--d:.1s"><span>עוקבים באינסטגרם</span></div>
+        <div data-reveal style="--d:.2s"><span>איסוף מקריית אתא ומשלוחים לכל הארץ</span></div>
       </div>
     </section>
 
     <!-- ===== Services ===== -->
     <section class="section services" id="services">
       <div class="section-head">
-        <div class="label"><span>02</span>מה עושים בסטודיו</div>
         <h2 class="title" data-reveal>שירותים</h2>
       </div>
       <ul class="service-list" id="serviceList">
         <li class="service" data-img="images/works/siddur-box-sm.webp" data-reveal>
-          <span class="service-no">01</span>
           <h3>עיצוב מארזים</h3>
-          <p>בונים יחד מארז מאפס – קונספט, תכולה, צבעוניות ואריזה שמתאימים בדיוק לאירוע ולתקציב.</p>
+          <p>בונים יחד מארז מאפס – קונספט, תכולה, צבעוניות ואריזה שמתאימה בדיוק ללקוח ולתקציב.</p>
           <svg class="service-arrow"><use href="#arrow"/></svg>
         </li>
         <li class="service" data-img="images/works/personal-candle-sm.webp" data-reveal>
-          <span class="service-no">02</span>
           <h3>חריטה בעיצוב אישי</h3>
           <p>שמות, הקדשות וברכות חרוטים על במבוק, עץ, זכוכית ועוד – מדויק, עדין ונשאר לתמיד.</p>
           <svg class="service-arrow"><use href="#arrow"/></svg>
         </li>
         <li class="service" data-img="images/works/diffuser-names-sm.webp" data-reveal>
-          <span class="service-no">03</span>
           <h3>הדפסת UV</h3>
           <p>הדפסה עמידה ישירות על נרות, מפיצי ריח, כוסות ובקבוקים – שם, לוגו או איור בכל צבע.</p>
           <svg class="service-arrow"><use href="#arrow"/></svg>
         </li>
         <li class="service" data-img="images/works/challah-cards-sm.webp" data-reveal>
-          <span class="service-no">04</span>
           <h3>הטבעה, הדפסה ומיתוג</h3>
           <p>כרטיסי ברכה בהטבעת זהב, מדבקות, תגיות ומיתוג מלא לאירוע – כדי שכל פרט ירגיש חלק מהסיפור.</p>
           <svg class="service-arrow"><use href="#arrow"/></svg>
@@ -175,7 +157,6 @@
     <section class="section catalog" id="catalog">
       <div class="section-head split">
         <div>
-          <div class="label"><span>03</span>קטלוג</div>
           <h2 class="title" data-reveal>בחרו מארז<br>ודברו איתי</h2>
         </div>
         <p class="section-sub" data-reveal>כל המוצרים מותאמים אישית – שם, צבעים, הקדשה ותכולה. מצאתם משהו שאהבתם? פתחו את המוצר ושלחו לי הודעה בוואטסאפ לקבלת הצעת מחיר.</p>
@@ -193,10 +174,10 @@
         <svg class="about-mark"><use href="#mark"/></svg>
       </div>
       <div class="about-copy">
-        <div class="label"><span>04</span>נעים להכיר</div>
-        <h2 class="title" data-reveal>היי, אני אורן</h2>
-        <p data-reveal>אני מעצבת ומייסדת הסטודיו. אני מאמינה שמתנה טובה היא כזו שרואים בה מחשבה – ולכן כל מארז שיוצא מהסטודיו מעוצב במיוחד בשביל מי שיקבל אותו.</p>
-        <p data-reveal>אני משלבת עיצוב גרפי, חריטה, הדפסת UV והטבעה כדי ליצור פריטים אישיים, עמידים ויפים – לגננות ולמורות, לכלות ולבנות מצווה, לחגים, לצוותים ולחברות.</p>
+        <h2 class="title" data-reveal>נעים מאד</h2>
+        <p data-reveal>אורן קצב מעצבת גרפית ובעלת הסטודיו משנת 2016.</p>
+        <p data-reveal>מאחורי כל פריט שיוצא מהסטודיו נמצאת מחשבה ולכן כל מארז מעוצב בקפידה.</p>
+        <p data-reveal>הסטודיו משלב עיצוב גרפי, חריטות, הדפסת UV, עיצוב ותכנון מוצרים על הצד הטוב ביותר.</p>
         <p class="signature" data-reveal lang="en">Oren Kazav</p>
       </div>
     </section>
@@ -204,7 +185,6 @@
     <!-- ===== Instagram ===== -->
     <section class="section insta">
       <a class="insta-head" data-href="instagram" target="_blank" rel="noopener" data-cursor="hover">
-        <span class="label"><span>@</span>עקבו אחריי</span>
         <span class="insta-handle">@orenkazav <svg><use href="#arrow"/></svg></span>
       </a>
       <div class="insta-grid" id="instaGrid"></div>
@@ -213,8 +193,7 @@
     <!-- ===== Contact ===== -->
     <section class="contact" id="contact">
       <div class="contact-top">
-        <div class="label light"><span>05</span>בואו נדבר</div>
-        <h2 class="contact-title"><span class="line"><span>יש לכם רעיון?</span></span><span class="line"><span>בואו <em>נעצב</em> אותו יחד.</span></span></h2>
+        <h2 class="contact-title"><span class="line"><span>אם הגעתם עד לפה</span></span><span class="line"><span>כנראה שאהבתם ומוזמנים להתייעץ.</span></span></h2>
         <a class="big-wa" data-wa="שלום אורן, הגעתי מהאתר ואשמח לפרטים 🙂" data-magnetic data-cursor="hover" aria-label="שליחת הודעת וואטסאפ">
           <svg><use href="#wa"/></svg><span>וואטסאפ</span>
         </a>
@@ -226,19 +205,6 @@
           <li><span>איסוף</span><b data-site="pickup"></b></li>
           <li><span>משלוחים</span><b data-site="shipping"></b></li>
         </ul>
-        <form class="form" id="contactForm">
-          <div class="field"><input name="name" id="f-name" placeholder=" " required autocomplete="name"><label for="f-name">שם מלא</label></div>
-          <div class="field">
-            <select name="type" id="f-type">
-              <option>מארז לחג</option><option>מתנות לצוות / סוף שנה</option><option>אירוע או שמחה</option><option>מתנה אישית</option><option>משהו לילדים</option><option>אחר</option>
-            </select>
-            <label for="f-type" class="fixed">סוג הפנייה</label>
-          </div>
-          <div class="field"><input name="qty" id="f-qty" inputmode="numeric" placeholder=" "><label for="f-qty">כמות משוערת</label></div>
-          <div class="field"><input name="date" id="f-date" placeholder=" "><label for="f-date">מתי צריך?</label></div>
-          <div class="field wide"><textarea name="msg" id="f-msg" rows="3" placeholder=" "></textarea><label for="f-msg">ספרו לי עוד – רעיונות, שמות, תקציב</label></div>
-          <button class="btn btn-paper" type="submit" data-magnetic><span>שליחה בוואטסאפ</span><svg><use href="#arrow"/></svg></button>
-        </form>
       </div>
     </section>
   </main>

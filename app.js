@@ -108,21 +108,6 @@
     words.push(...$$(".w", manifesto));
   }
 
-  /* ===== marquee ===== */
-  const marquee = $("#marquee");
-  let mqX = 0, mqHalf = 0, mqDir = 1;
-  function setupMarquee() {
-    if (!marquee) return;
-    const base = marquee.dataset.base || marquee.innerHTML;
-    marquee.dataset.base = base;
-    marquee.innerHTML = base;
-    let guard = 0;
-    while (marquee.scrollWidth < innerWidth * 2.2 && guard++ < 8) marquee.innerHTML += base;
-    marquee.innerHTML += marquee.innerHTML;
-    mqHalf = marquee.scrollWidth / 2;
-    mqX = -mqHalf;
-  }
-
   /* ===== catalog ===== */
   let activeCat = "all";
   // the old selection list is gone; clear what earlier visits saved
@@ -307,20 +292,6 @@
   $("#instaGrid").innerHTML = INSTAGRAM_FEED.map((n) =>
     `<a href="${SITE.instagram}" target="_blank" rel="noopener" aria-label="לאינסטגרם של אורן" data-cursor="hover">${media(work(n), "עבודה מהסטודיו", "(max-width: 980px) 33vw, 16vw")}<svg><use href="#ig"/></svg></a>`).join("");
 
-  /* ===== contact form → WhatsApp ===== */
-  $("#contactForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const msg = [
-      `שלום אורן, שמי ${f.get("name")}.`,
-      `סוג הפנייה: ${f.get("type")}`,
-      f.get("qty") && `כמות משוערת: ${f.get("qty")}`,
-      f.get("date") && `מתי צריך: ${f.get("date")}`,
-      f.get("msg") && `\n${f.get("msg")}`,
-    ].filter(Boolean).join("\n");
-    open(waLink(msg), "_blank", "noopener");
-  });
-
   /* ===== mobile menu ===== */
   const burger = $("#burger");
   function closeMenu() {
@@ -414,12 +385,11 @@
   /* ===== main loop ===== */
   const header = $("#header"), waFloat = $(".wa-float");
   const darkZones = [$("#contact"), $(".footer")];
-  let lastY = scrollY, velocity = 0;
+  let lastY = scrollY;
 
   function tick() {
     const y = scrollY, vh = innerHeight;
     const dy = y - lastY; lastY = y;
-    velocity = lenis ? lenis.velocity : lerp(velocity, dy, 0.2);
 
     // header: hide on scroll down, show on scroll up, invert over dark areas
     if (!document.body.classList.contains("menu-open")) {
@@ -432,15 +402,6 @@
     waFloat.classList.toggle("hide", contactTop < vh * 0.6);
 
     if (!reduce) {
-      // marquee
-      if (mqHalf) {
-        if (Math.abs(velocity) > 0.5) mqDir = velocity > 0 ? 1 : -1;
-        mqX += (0.6 + Math.min(Math.abs(velocity), 40) * 0.25) * mqDir;
-        if (mqX > 0) mqX -= mqHalf;
-        if (mqX < -mqHalf) mqX += mqHalf;
-        marquee.style.transform = `translate3d(${mqX}px,0,0)`;
-      }
-
       // hero floats: mouse + scroll parallax
       par.x = lerp(par.x, par.tx, 0.06); par.y = lerp(par.y, par.ty, 0.06);
       if (y < vh * 1.2) floats.forEach((f) => {
@@ -485,13 +446,11 @@
     updateCursor();
     if (reduce && !was) {
       if (lenis) { lenis.destroy(); lenis = null; }
-      marquee.style.transform = "";
       floats.forEach((f) => (f.style.translate = ""));
       preview.classList.remove("show");
     } else if (!reduce && was && window.Lenis && !reduceOS) {
       lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
     }
-    setupMarquee();
     moveFilterIndicator();
     placeNavInd(activeLink);
   });
@@ -500,10 +459,9 @@
   renderFilters();
   renderProducts(false);
   observeReveals();
-  setupMarquee();
   requestAnimationFrame(raf);
   addEventListener("load", moveFilterIndicator);
-  if (document.fonts) document.fonts.ready.then(() => { setupMarquee(); moveFilterIndicator(); placeNavInd(activeLink); });
+  if (document.fonts) document.fonts.ready.then(() => { moveFilterIndicator(); placeNavInd(activeLink); });
   let rT;
-  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { setupMarquee(); moveFilterIndicator(); placeNavInd(activeLink); }, 150); });
+  addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { moveFilterIndicator(); placeNavInd(activeLink); }, 150); });
 })();
