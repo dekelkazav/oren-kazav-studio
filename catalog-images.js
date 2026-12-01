@@ -8,6 +8,8 @@ window.CATALOG_IMAGES = {
   "rosh-hashana": 30,
   "pesach": 109,
   "purim": 35,
+  "tu-bishvat": 6,
   "kids-gifts": 32,
-  "personal-gifts": 79
+  "personal-gifts": 79,
+  "events": 112
 };
